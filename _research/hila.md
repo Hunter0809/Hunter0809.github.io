@@ -2,7 +2,7 @@
 title: "HiLA: Historical-Layer Attention for Low-Rank Adaptation"
 date: 2026-01-01
 selected: true
-cover: "/assets/images/research/hila-architecture.png"
+cover: "/assets/images/research/hila-architecture.webp"
 authors: "Keran Qiao*, Yuxin He, Wei Zhang, Yuling Tan, Hao Wang†"
 meta: "ICLR 2027 · Accepted"
 summary: "A low-rank adaptation method that uses historical cross-layer state differences and attention to retrieve task-relevant representation changes."

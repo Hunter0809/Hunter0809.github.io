@@ -2,7 +2,7 @@
 title: "Intelligent Ring Interaction and Authentication System for Extended Reality Devices"
 date: 2025-05-01
 selected: true
-cover: "/assets/images/research/intelligent-ring.jpg"
+cover: "/assets/images/research/intelligent-ring.webp"
 meta: "Provincial Innovation and Entrepreneurship Training Program for Undergraduates · May 2025–Present"
 summary: "Device-side algorithms that jointly support gesture interaction and identity authentication on constrained extended-reality hardware."
 ---

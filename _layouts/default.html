@@ -27,13 +27,15 @@
       const box = document.getElementById('image-lightbox');
       const enlarged = box.querySelector('img');
       const close = () => { box.classList.remove('is-open'); box.setAttribute('aria-hidden', 'true'); document.body.classList.remove('image-lightbox-open'); };
-      document.querySelectorAll('.js-zoom-image').forEach(image => image.closest('button').addEventListener('click', () => {
+      document.addEventListener('click', event => {
+        const image = event.target.closest('img.zoomable-image');
+        if (!image) return;
         enlarged.src = image.src;
         enlarged.alt = image.alt;
         box.classList.add('is-open');
         box.setAttribute('aria-hidden', 'false');
         document.body.classList.add('image-lightbox-open');
-      }));
+      });
       box.addEventListener('click', event => { if (event.target === box || event.target.closest('.image-lightbox-close')) close(); });
       document.addEventListener('keydown', event => { if (event.key === 'Escape' && box.classList.contains('is-open')) close(); });
     })();
