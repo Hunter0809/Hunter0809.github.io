@@ -2,6 +2,7 @@
 title: "Inference Operator Optimization and Causal-Guided Multimodal Model Compression"
 date: 2025-09-01
 selected: false
+cover: "/assets/images/research/causal-compression-patent.png"
 meta: "Model efficiency and deployment research · Sep. 2025–Present"
 summary: "Practical inference optimization for attention, convolution, and batch-normalization operators, together with causal-guided compression."
 ---

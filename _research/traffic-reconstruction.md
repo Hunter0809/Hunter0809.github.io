@@ -2,6 +2,7 @@
 title: "Traffic Accident Scene Reconstruction with Three-Dimensional Gaussian Splatting"
 date: 2024-05-01
 selected: true
+cover: "/assets/images/research/gaussian-reconstruction.png"
 meta: "Ubiquitous Sensing and Spatial Intelligence · Academician Li Qingquan’s Group · May 2024–Present"
 summary: "Three-dimensional reconstruction for aerial traffic-policing investigation, with specular-aware optimization for vehicle glass and painted panels."
 ---
