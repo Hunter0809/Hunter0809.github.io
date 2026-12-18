@@ -15,8 +15,28 @@
   {% include navbar.html %}
   <div class="container-lg">{{ content }}</div>
   {% include footer.html %}
+  <div class="image-lightbox" id="image-lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Enlarged image">
+    <button type="button" class="image-lightbox-close" aria-label="Close enlarged image">&times;</button>
+    <img class="image-lightbox-content" alt="">
+  </div>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js" integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1" crossorigin="anonymous"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.6.0/js/bootstrap.min.js" integrity="sha512-XKa9Hemdy1Ui3KSGgJdgMyYlUg1gM+QhL6cnlyTe2qzMCYm4nAZ1PsVerQzTTXzonUR+dmswHqgJPuwCq1MaAg==" crossorigin="anonymous"></script>
+  <script>
+    (() => {
+      const box = document.getElementById('image-lightbox');
+      const enlarged = box.querySelector('img');
+      const close = () => { box.classList.remove('is-open'); box.setAttribute('aria-hidden', 'true'); document.body.classList.remove('image-lightbox-open'); };
+      document.querySelectorAll('.js-zoom-image').forEach(image => image.closest('button').addEventListener('click', () => {
+        enlarged.src = image.src;
+        enlarged.alt = image.alt;
+        box.classList.add('is-open');
+        box.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('image-lightbox-open');
+      }));
+      box.addEventListener('click', event => { if (event.target === box || event.target.closest('.image-lightbox-close')) close(); });
+      document.addEventListener('keydown', event => { if (event.key === 'Escape' && box.classList.contains('is-open')) close(); });
+    })();
+  </script>
 </body>
 </html>
