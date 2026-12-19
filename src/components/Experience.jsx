@@ -143,7 +143,7 @@ export default function Experience() {
                   </div>
                   <div className="exp-period">
                     <div>{experience.period}</div>
-                    <div className="exp-location">{experience.location}</div>
+                    {experience.location && <div className="exp-location">{experience.location}</div>}
                   </div>
                 </div>
                 <ul className="exp-details">

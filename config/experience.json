@@ -1,9 +1,21 @@
 [
   {
+    "organization": "Diligram",
+    "role": "Agent Algorithm Intern, Product R&D Department",
+    "logo": "assets/diligram.webp",
+    "period": "2026.11 – Present",
+    "details": [
+      {
+        "label": "OCR VLM Fine-Tuning",
+        "text": "Developing parameter-efficient fine-tuning algorithms for OCR vision-language models on image and PDF inputs in Japanese and Vietnamese."
+      }
+    ]
+  },
+  {
     "organization": "Guangdong Provincial Engineering Research Center of Multimedia Information Service",
     "role": "Research Assistant",
     "logo": "assets/ml.svg",
-    "period": "2024.09 – 2026.08",
+    "period": "2024.09 – 2026.11",
     "location": "Shenzhen, China",
     "details": [
       {
