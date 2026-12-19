@@ -43,8 +43,7 @@
     {
       "label": "WeChat",
       "icon": "wechat",
-      "url": "weixin://",
-      "handle": "qkr0809"
+      "qrImage": "assets/wechat-contact.webp"
     }
   ]
 }

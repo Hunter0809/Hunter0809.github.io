@@ -88,6 +88,53 @@
     font-size: 1.4rem;
     color: var(--theme-text-color);
 }
+.contact-small .contact-icon-button {
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    line-height: 1;
+}
+.contact-small .contact-icon-button:focus-visible {
+    outline: 2px solid var(--theme-color);
+    outline-offset: 4px;
+    border-radius: 3px;
+}
+.wechat-card-dialog { overflow: visible; }
+.wechat-card-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    box-sizing: border-box;
+    width: min(92vw, 29rem);
+    max-height: calc(100dvh - 2rem);
+    overflow: auto;
+    padding: 1rem;
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 16px 48px rgb(0 0 0 / 28%);
+    color: #242424;
+}
+.wechat-card-panel > img {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    max-height: calc(100dvh - 8rem);
+    border-radius: 0;
+    object-fit: contain;
+}
+.wechat-card-panel > p {
+    margin: 0;
+    color: #555;
+    font-size: 0.9rem;
+    text-align: center;
+}
+.wechat-card-dialog > button {
+    z-index: 1;
+}
 .small-text{
     color: #acacac;
     font-family: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;

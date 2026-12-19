@@ -23,7 +23,7 @@
     },
     "text": { "type": "string", "minLength": 1 },
     "asset": { "type": "string", "pattern": "^assets/[^\\\\]+$" },
-    "link": { "type": "string", "pattern": "^(https?://|mailto:|weixin://|/|#)" },
+    "link": { "type": "string", "pattern": "^(https?://|mailto:|/|#)" },
     "segment": {
       "type": "object", "additionalProperties": false, "required": ["text"],
       "properties": { "text": { "$ref": "#/$defs/text" }, "strong": { "type": "boolean" }, "href": { "$ref": "#/$defs/link" } }
@@ -45,13 +45,14 @@
           "oneOf": [{ "required": ["url"] }, { "required": ["asset"] }]
         } },
         "socialLinks": { "type": "array", "items": {
-          "type": "object", "additionalProperties": false, "required": ["label", "icon", "url"],
+          "type": "object", "additionalProperties": false, "required": ["label", "icon"],
           "properties": {
             "label": { "$ref": "#/$defs/text" },
             "icon": { "$ref": "#/$defs/text" },
             "url": { "$ref": "#/$defs/link" },
-            "handle": { "$ref": "#/$defs/text" }
-          }
+            "qrImage": { "$ref": "#/$defs/asset" }
+          },
+          "anyOf": [{ "required": ["url"] }, { "required": ["qrImage"] }]
         } }
       }
     },

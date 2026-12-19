@@ -48,6 +48,10 @@ export const hero = {
     ...link,
     url: link.asset ? resolveAsset(link.asset) : link.url,
   })),
+  socialLinks: heroData.socialLinks.map(link => ({
+    ...link,
+    ...(link.qrImage ? { qrImage: resolveAsset(link.qrImage) } : {}),
+  })),
 };
 
 export const about = aboutData;
