@@ -118,10 +118,11 @@
     box-shadow: 0 16px 48px rgb(0 0 0 / 28%);
     color: #242424;
 }
-.wechat-card-panel > img {
+.wechat-card-dialog .wechat-card-panel > img {
     display: block;
     width: auto;
     max-width: 100%;
+    height: auto;
     max-height: calc(100dvh - 8rem);
     border-radius: 0;
     object-fit: contain;
