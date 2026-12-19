@@ -5,6 +5,7 @@ import '@fontsource/kalam/latin-400.css'
 import './index.css'
 import App from './App.jsx'
 import { applyTheme } from './siteConfig.js'
+import { initializeAnalytics } from './analytics.js'
 
 // Reload starts at the top; ordinary visits retain anchor navigation.
 if (performance.getEntriesByType('navigation')[0]?.type === 'reload') {
@@ -20,6 +21,7 @@ if (performance.getEntriesByType('navigation')[0]?.type === 'reload') {
 }
 
 applyTheme()
+initializeAnalytics()
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

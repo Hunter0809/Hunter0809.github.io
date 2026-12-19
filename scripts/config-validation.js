@@ -14,6 +14,7 @@ export const configTypes = {
   "scholarships.json": "awards", "research.json": "projects",
   "publication-previews.json": "previews", "theme.jsonc": "theme",
   "paper-recommendations.json": "recommendations",
+  "analytics.json": "analytics",
 };
 const schema = JSON.parse(fs.readFileSync(path.join(root, "config/schemas/site.schema.json"), "utf8"));
 const ajv = new Ajv({ allErrors: true, strict: false });
