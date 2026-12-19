@@ -1,56 +1,33 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import config from "../../config/paper-recommendations.json";
 import { parseArxivFeed } from "../utils/arxivFeed";
 import { fetchHuggingFacePapers } from "../utils/huggingFacePapers";
 import "../css/RelatedPapers.css";
 import PaperFigure from "./PaperFigure";
-import { ChevronDown } from "lucide-react";
-import { isDailyPapersVisible } from "../utils/sectionVisibility";
 
 const feeds = new Map();
 
-export default function RelatedPapers({ paper, onOpen, daily = false }) {
-  const section = useRef(null);
-  const [visible, setVisible] = useState(!daily);
+export default function RelatedPapers({ paper, onOpen }) {
   const [result, setResult] = useState(null);
   const [error, setError] = useState(false);
   const [retry, setRetry] = useState(0);
-  const [expanded, setExpanded] = useState(false);
   const [loading, setLoading] = useState(true);
-  const shown = useRef([]);
   const endpoint = config.endpoint;
-  const cacheMinutes = daily ? (config.daily?.cacheMinutes ?? config.cacheMinutes) : config.cacheMinutes;
-  const keywords = daily ? config.daily?.keywords : paper.tags;
-  const paperKeywords = paper.tags || [];
-  const limit = daily ? (expanded ? 8 : config.daily?.limit) : config.limit;
+  const cacheMinutes = config.cacheMinutes;
+  const keywords = paper.tags || [];
+  const limit = config.limit;
   const keywordKey = JSON.stringify(keywords);
-  const enabled = daily ? isDailyPapersVisible(config) : config.enabled && keywords?.length;
+  const enabled = config.enabled && keywords.length > 0;
   useEffect(() => {
-    if (!enabled || !section.current) return;
-    const observer = new IntersectionObserver(entries => {
-      if (entries.some(entry => entry.isIntersecting)) { setVisible(true); observer.disconnect(); }
-    }, { rootMargin: "1200px" });
-    observer.observe(section.current);
-    return () => observer.disconnect();
-  }, [enabled]);
-  useEffect(() => {
-    if (!enabled || !visible) return;
+    if (!enabled) return;
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 45000);
     let active = true;
     setLoading(true);
     function display(data, candidates) {
       if (!active || controller.signal.aborted) return;
-      const existing = daily && expanded ? shown.current : [];
-      const ids = new Set(existing.map(item => item.id));
-      const items = [...existing, ...candidates.filter(item => {
-        if (ids.has(item.id)) return false;
-        ids.add(item.id);
-        return true;
-      })].slice(0, limit);
-      shown.current = items;
       setError(false);
-      setResult({ ...data, items, requestedLimit: limit });
+      setResult({ ...data, items: candidates.slice(0, limit) });
     }
     async function load() {
       try {
@@ -86,7 +63,6 @@ export default function RelatedPapers({ paper, onOpen, daily = false }) {
         if (!data || Date.now() - data.time > cacheMinutes * 60000) {
           const url = new URL(endpoint, window.location.origin);
           url.searchParams.set("paper", paper.id);
-          if (daily && expanded) url.searchParams.set("expanded", "1");
           const response = await fetch(url, { signal: controller.signal, credentials: "omit" });
           if (!response.ok) throw new Error("Unavailable");
           data = { xml: await response.text(), time: Date.now(), fetchedAt: response.headers.get("X-Fetched-At"), stale: response.headers.get("X-Feed-Stale") === "true" };
@@ -102,12 +78,12 @@ export default function RelatedPapers({ paper, onOpen, daily = false }) {
     }
     load();
     return () => { active = false; clearTimeout(timer); controller.abort(); };
-  }, [enabled, visible, endpoint, cacheMinutes, paper.id, paper.link, paper.pdfUrl, retry, limit, keywordKey, daily, expanded]);
+  }, [enabled, endpoint, cacheMinutes, paper.id, paper.link, paper.pdfUrl, retry, limit, keywordKey]);
   if (!enabled) return null;
-  return <section id={daily ? "daily-papers" : undefined} ref={section} className={`related-papers${daily ? " daily-papers" : ""}`} aria-label={`${daily ? "Daily" : "Related"} papers from ${endpoint ? "arXiv" : "Hugging Face"}`}>
-    <div className="related-heading">{daily ? <h2 className="card-title">Daily Papers</h2> : <h3>RELATED PAPERS</h3>}</div>
+  return <section className="related-papers" aria-label={`Related papers from ${endpoint ? "arXiv" : "Hugging Face"}`}>
+    <div className="related-heading"><h3>RELATED PAPERS</h3></div>
     <div className="related-meta-row">
-      <div className="related-keywords related-keyword-tags" aria-label={daily ? "Search keywords" : "Paper keywords"}>{(daily ? keywords : paperKeywords).map(keyword => <span className="related-keyword-tag" key={keyword}>{keyword}</span>)}</div>
+      <div className="related-keywords related-keyword-tags" aria-label="Paper keywords">{keywords.map(keyword => <span className="related-keyword-tag" key={keyword}>{keyword}</span>)}</div>
       {result?.fetchedAt && <p className="related-updated">Fetched {new Date(result.fetchedAt).toLocaleString()}</p>}
     </div>
     {error && !result ? <p className="related-status" role="status">Recommendations are temporarily unavailable. <button type="button" onClick={() => { setError(false); setRetry(value => value + 1); }}>Retry</button></p> : result ? <>
@@ -116,8 +92,5 @@ export default function RelatedPapers({ paper, onOpen, daily = false }) {
         <span className="related-copy"><span className="related-date">arXiv · {item.published.slice(0, 10)}</span><strong>{item.title}</strong><span className="related-authors">{item.authors}</span></span>
       </button>)}{loading && Array.from({ length: Math.max(0, limit - result.items.length) }, (_, i) => <div key={`pending-${i}`} className="related-placeholder" aria-label="Fetching recommendations" />)}</div> : <p className="related-status">No matching papers found for these keywords.</p>}
     </> : <div className="related-grid" aria-label="Fetching recommendations" aria-busy="true">{[0, 1].map(i => <div className="related-placeholder" key={i} />)}</div>}
-    {daily && result?.items.length > 0 && result.requestedLimit < 8 && <div className="daily-more-row">
-      <button type="button" className="daily-more" aria-label="More" disabled={loading} aria-busy={loading} onClick={() => { setError(false); setLoading(true); if (expanded) setRetry(value => value + 1); else setExpanded(true); }}><span>More</span><ChevronDown aria-hidden="true" /></button>
-    </div>}
   </section>;
 }

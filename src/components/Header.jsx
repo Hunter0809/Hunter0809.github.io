@@ -2,16 +2,7 @@ import React, { useEffect, useState } from "react";
 import { Award, Medal, Microscope, GraduationCap, BookOpen, BriefcaseBusiness, FolderKanban, Moon, Newspaper, Sun, UserRound } from "lucide-react";
 import "../css/Header.css";
 import { hero, education, awards, scholarships, research, isSectionVisible } from "../siteConfig";
-import recommendations from "../../config/paper-recommendations.json";
-import { isDailyPapersVisible } from "../utils/sectionVisibility";
 import useColorMode from "../hooks/useColorMode";
-
-function DailyPaperIcon(props) {
-  return <svg {...props} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M12 3H5a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8M7 11h5M7 15h8M7 18h6" />
-    <path d="m18 2 1.3 3.7L23 7l-3.7 1.3L18 12l-1.3-3.7L13 7l3.7-1.3Z" />
-  </svg>;
-}
 
 const NAV = [
   { id: "about", label: "About", icon: UserRound },
@@ -23,7 +14,6 @@ const NAV = [
   { id: "projects", label: "Projects", icon: FolderKanban },
   ...(isSectionVisible(awards) ? [{ id: "awards", label: "Awards", icon: Award }] : []),
   ...(isSectionVisible(scholarships) ? [{ id: "scholarships", label: "Scholarships", icon: Medal }] : []),
-  ...(isDailyPapersVisible(recommendations) ? [{ id: "daily-papers", label: "Trends", icon: DailyPaperIcon }] : []),
 ];
 
 export default function Header() {

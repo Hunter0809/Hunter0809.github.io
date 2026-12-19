@@ -1,15 +1,12 @@
-export function buildQuery(config, id, expanded = false) {
-  const daily = id === "daily";
-  if (expanded && !daily) return null;
-  if (daily && !config.daily?.enabled) return null;
-  const keywords = daily ? config.daily.keywords : config.publications?.find(paper => paper.id === id)?.tags;
+export function buildQuery(config, id) {
+  const keywords = config.publications?.find(paper => paper.id === id)?.tags;
   if (!config.enabled || !Array.isArray(keywords) || !keywords.length) return null;
   const query = keywords.map(word => {
     const phrase = word.replace(/["\\]/g, " ").trim();
     return `(ti:"${phrase}" OR abs:"${phrase}")`;
   }).join(" OR ");
   const url = new URL("https://export.arxiv.org/api/query");
-  url.search = new URLSearchParams({ search_query: query, start: "0", max_results: String(expanded ? 8 : (daily ? config.daily.limit : config.limit) + 3), sortBy: "submittedDate", sortOrder: "descending" });
+  url.search = new URLSearchParams({ search_query: query, start: "0", max_results: String(config.limit + 3), sortBy: "submittedDate", sortOrder: "descending" });
   return url;
 }
 
@@ -19,11 +16,11 @@ export function createArxivService(config, { fetchImpl = fetch, now = Date.now, 
   const pending = new Map();
   let queue = Promise.resolve();
   let nextRequest = 0;
-  return async function getFeed(id, expanded = false) {
-    const url = buildQuery(config, id, expanded);
+  return async function getFeed(id) {
+    const url = buildQuery(config, id);
     if (!url) return new Response("Unknown paper", { status: 404 });
     const key = url.toString();
-    const ttl = (id === "daily" ? (config.daily?.cacheMinutes ?? config.cacheMinutes) : config.cacheMinutes) * 60;
+    const ttl = config.cacheMinutes * 60;
     const cached = memory.get(key);
     if (cached && now() - cached.time < ttl * 1000) return cached.response.clone();
     if (pending.has(key)) return (await pending.get(key)).clone();

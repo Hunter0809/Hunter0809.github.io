@@ -40,7 +40,7 @@
     ]
   ],
   "quote": {
-    "text": "How can a language model use what earlier layers have learned while updating only a small fraction of its parameters?",
-    "author": "Research question behind HiLA"
+    "text": "What's past is prologue.",
+    "author": "William Shakespeare, The Tempest, Act 2, Scene 1"
   }
 }

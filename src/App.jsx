@@ -8,7 +8,6 @@ import './App.css';
 import "./css/Typography.css";
 import { projects, research, awards, scholarships } from "./siteConfig";
 import Honors from "./components/Honors";
-import DailyPapers from "./components/DailyPapers";
 import News from "./components/News.jsx";
 import Projects from "./components/Projects.jsx";
 import AcademicBackground from "./components/AcademicBackground.jsx";
@@ -32,7 +31,6 @@ function App() {
                         <Projects items={projects} id="projects" title="Selected Projects" />
                         <Honors section={awards} id="awards" title="Awards" />
                         <Honors section={scholarships} id="scholarships" title="Scholarships" />
-                        <DailyPapers />
                     </div>
                 </div>
             </div>

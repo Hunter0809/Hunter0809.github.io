@@ -21,7 +21,7 @@ export function arxivDevPlugin() {
             configText = latestConfig;
           }
           const params = new URL(req.url, "http://localhost").searchParams;
-          const response = params.has("figure") ? await getFigure(params.get("figure")) : await getFeed(params.get("paper") || "", params.get("expanded") === "1");
+          const response = params.has("figure") ? await getFigure(params.get("figure")) : await getFeed(params.get("paper") || "");
           res.writeHead(response.status, Object.fromEntries(response.headers));
           res.end(await response.text());
         } catch { res.writeHead(503); res.end("arXiv is temporarily unavailable"); }
