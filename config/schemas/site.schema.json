@@ -23,7 +23,7 @@
     },
     "text": { "type": "string", "minLength": 1 },
     "asset": { "type": "string", "pattern": "^assets/[^\\\\]+$" },
-    "link": { "type": "string", "pattern": "^(https?://|mailto:|/|#)" },
+    "link": { "type": "string", "pattern": "^(https?://|mailto:|weixin://|/|#)" },
     "segment": {
       "type": "object", "additionalProperties": false, "required": ["text"],
       "properties": { "text": { "$ref": "#/$defs/text" }, "strong": { "type": "boolean" }, "href": { "$ref": "#/$defs/link" } }
@@ -45,14 +45,13 @@
           "oneOf": [{ "required": ["url"] }, { "required": ["asset"] }]
         } },
         "socialLinks": { "type": "array", "items": {
-          "type": "object", "additionalProperties": false, "required": ["label", "icon"],
+          "type": "object", "additionalProperties": false, "required": ["label", "icon", "url"],
           "properties": {
             "label": { "$ref": "#/$defs/text" },
             "icon": { "$ref": "#/$defs/text" },
             "url": { "$ref": "#/$defs/link" },
             "handle": { "$ref": "#/$defs/text" }
-          },
-          "oneOf": [{ "required": ["url"] }, { "required": ["handle"] }]
+          }
         } }
       }
     },

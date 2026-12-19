@@ -64,10 +64,10 @@ export default function Hero() {
         <div className="contact-small">{hero.socialLinks.map((item) => {
           const Icon = socialIcons[item.icon];
           const label = item.handle ? `${item.label}: ${item.handle}` : item.label;
-          const content = <>{Icon && <Icon aria-hidden="true" />}{item.handle && <span className="contact-handle">{item.handle}</span>}</>;
-          return item.url
-            ? <a key={item.label} aria-label={label} title={label} href={item.url} target="_blank" rel="noreferrer" className="icon-link">{content}</a>
-            : <span key={item.label} aria-label={label} title={label} className="icon-link contact-id">{content}</span>;
+          return <a key={item.label} aria-label={label} title={item.label} href={item.url}
+            target={item.url.startsWith("https:") ? "_blank" : undefined}
+            rel={item.url.startsWith("https:") ? "noreferrer" : undefined}
+            className="icon-link">{Icon && <Icon aria-hidden="true" />}</a>;
         })}</div>
         <div className="small-text">Last updated: {import.meta.env.VITE_BUILD_DATE}</div>
       </div>

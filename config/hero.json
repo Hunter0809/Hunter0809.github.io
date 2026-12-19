@@ -1,7 +1,7 @@
 {
   "name": "Keran Qiao",
   "title": "Undergraduate Researcher",
-  "profileImage": "assets/keran-qiao.webp",
+  "profileImage": "assets/keran-qiao-current.webp",
   "brandLogo": "assets/keran-qiao.svg",
   "descriptions": [
     {
@@ -43,6 +43,7 @@
     {
       "label": "WeChat",
       "icon": "wechat",
+      "url": "weixin://",
       "handle": "qkr0809"
     }
   ]
