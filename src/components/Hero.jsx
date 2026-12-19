@@ -47,12 +47,10 @@ function WeChatQrDialog({ src, onClose }) {
   useModalDialog(dialog);
   return createPortal(
     <dialog ref={dialog} className="image-dialog wechat-card-dialog" aria-label="WeChat contact QR code"
-      aria-describedby="wechat-contact-instructions"
       onCancel={event => { event.preventDefault(); onClose(); }}
       onClick={event => { if (event.target === event.currentTarget) onClose(); }}>
       <section className="wechat-card-panel">
-        <img src={src} alt="WeChat contact QR code" />
-        <p id="wechat-contact-instructions">Scan this QR code in WeChat to add me.</p>
+        <img src={src} alt="WeChat contact card" decoding="async" fetchPriority="high" />
       </section>
       <button type="button" aria-label="Close QR code" onClick={onClose}><X aria-hidden="true" /></button>
     </dialog>,
