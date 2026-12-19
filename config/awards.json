@@ -1,0 +1,93 @@
+{
+  "enabled": true,
+  "items": [
+    {
+      "title": "10th Huawei ICT Competition, Ascend AI Track — Global First Prize",
+      "organization": "第十届华为 ICT 大赛昇腾 AI 赛道 · 全球一等奖",
+      "year": "2026",
+      "image": "assets/images/awards/huawei-ascend-global.webp",
+      "description": "Model architecture development and full-cycle deployment of large language model capabilities.",
+      "date": "Jun. 2026"
+    },
+    {
+      "title": "China Robot and Artificial Intelligence Competition — National First Prize",
+      "organization": "中国机器人及人工智能大赛 · 全国一等奖",
+      "year": "2026",
+      "image": "assets/images/awards/robot-culture-national.webp",
+      "description": "Awarded to DouYun, an independently created artificial-intelligence-assisted traditional-culture fuse-bead creation system.",
+      "date": "Jul. 2026"
+    },
+    {
+      "title": "China Robot and Artificial Intelligence Competition — National First Prize",
+      "organization": "中国机器人及人工智能大赛 · 全国一等奖",
+      "year": "2026",
+      "image": "assets/images/awards/robot-ai-national.webp",
+      "description": "Core team member; developed deployable edge artificial intelligence algorithms.",
+      "date": "Jul. 2026"
+    },
+    {
+      "title": "Siemens Cup China Intelligent Manufacturing Challenge — Provincial First Prize",
+      "organization": "西门子杯中国智能制造挑战赛 · 省级一等奖",
+      "year": "2026",
+      "image": "assets/images/awards/siemens-cup.webp",
+      "description": "Core team member; contributed to edge artificial intelligence algorithm development.",
+      "date": "Jul. 2026"
+    },
+    {
+      "title": "National College Student Internet of Things Design Competition — National First Prize",
+      "organization": "全国大学生物联网设计竞赛 · 全国一等奖",
+      "year": "2025",
+      "image": "assets/images/awards/iot-national.webp",
+      "description": "Core team member; led intelligent algorithm design for lightweight device-side deployment.",
+      "date": "Aug. 2025"
+    },
+    {
+      "title": "iCAN College Student Innovation and Entrepreneurship Competition, Artificial Intelligence Challenge — National Third Prize",
+      "organization": "iCAN大学生创新创业大赛人工智能挑战赛 · 全国三等奖",
+      "year": "2025",
+      "image": "assets/images/awards/ican-national.webp",
+      "description": "Core team member; supported development and deployment of edge artificial intelligence algorithms.",
+      "date": "Dec. 2025"
+    },
+    {
+      "title": "National College Student Mathematical Modeling Competition — Provincial Second Prize",
+      "organization": "全国大学生数学建模竞赛 · 省级二等奖",
+      "year": "2025",
+      "image": "assets/images/awards/math-modeling-2025.webp",
+      "description": "Core team member; contributed to model construction and quantitative analysis.",
+      "date": "Dec. 2025"
+    },
+    {
+      "title": "Datang Cup National College Student New Generation Information and Communication Technology Competition — Provincial Second Prize",
+      "organization": "大唐杯全国大学生新一代信息通信技术大赛 · 省级二等奖",
+      "year": "2025",
+      "image": "assets/images/awards/datang-cup.webp",
+      "description": "Lead contributor; responsible for fifth-generation mobile communication system simulation.",
+      "date": "Apr. 2025"
+    },
+    {
+      "title": "iCAN College Student Innovation and Entrepreneurship Competition — Provincial Second Prize",
+      "organization": "iCAN大学生创新创业大赛 · 省级二等奖",
+      "year": "2025",
+      "image": "assets/images/awards/ican-provincial.webp",
+      "description": "Core team member; contributed to edge artificial intelligence algorithm development.",
+      "date": "Oct. 2025"
+    },
+    {
+      "title": "Huawei Information and Communications Technology Competition, Network Track — Provincial First Prize",
+      "organization": "华为信息与通信技术大赛网络赛道 · 省级一等奖",
+      "year": "2024",
+      "image": "assets/images/awards/huawei-network-provincial.webp",
+      "description": "Individual competitor.",
+      "date": "Dec. 2024"
+    },
+    {
+      "title": "National College Student Mathematical Modeling Competition — Provincial First Prize",
+      "organization": "全国大学生数学建模竞赛 · 省级一等奖",
+      "year": "2024",
+      "image": "assets/images/awards/math-modeling-2024.webp",
+      "description": "Core team member; contributed to mathematical modeling and solution analysis.",
+      "date": "Dec. 2024"
+    }
+  ]
+}

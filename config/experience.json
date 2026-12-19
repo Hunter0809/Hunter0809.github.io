@@ -1,0 +1,28 @@
+[
+  {
+    "organization": "Guangdong Provincial Engineering Research Center of Multimedia Information Service",
+    "role": "Research Assistant",
+    "logo": "assets/ml.svg",
+    "period": "2024.09 – 2026.08",
+    "location": "Shenzhen, China",
+    "details": [
+      {
+        "label": "广东省多媒体信息服务工程中心",
+        "text": "Independently led research on parameter-efficient fine-tuning and model compression for the post-training stage of large language models; systematically studied LoRA-variant architectures, quantization, and pruning strategies to substantially reduce parameter count and computational cost while preserving inference performance."
+      }
+    ]
+  },
+  {
+    "organization": "State Key Laboratory of Radio Frequency Heterogeneous Integration",
+    "role": "Research Assistant",
+    "logo": "assets/rf.svg",
+    "period": "2024.09 – 2026.01",
+    "location": "Shenzhen, China",
+    "details": [
+      {
+        "label": "射频异质异构集成全国重点实验室",
+        "text": "Technical benchmarking, investigation-data analysis, and research reporting"
+      }
+    ]
+  }
+]

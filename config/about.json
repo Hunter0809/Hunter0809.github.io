@@ -1,0 +1,39 @@
+{
+  "paragraphs": [
+    [
+      {
+        "text": "Hi, I’m "
+      },
+      {
+        "text": "Keran Qiao (乔科然)",
+        "strong": true
+      },
+      {
+        "text": ", an undergraduate in the Artificial Intelligence Elite Class at "
+      },
+      {
+        "text": "Shenzhen University",
+        "strong": true
+      },
+      {
+        "text": ". I study Electrical Information Engineering and work on making large language models easier to adapt and deploy."
+      }
+    ],
+    [
+      {
+        "text": "My research focuses on "
+      },
+      {
+        "text": "parameter-efficient fine-tuning, multimodal model compression, and spatial intelligence",
+        "strong": true
+      },
+      {
+        "text": ". I also build applications for personalized learning and creative work, from a study assistant to a tool for designing fuse-bead patterns."
+      }
+    ]
+  ],
+  "quote": {
+    "text": "How can a language model use what earlier layers have learned while updating only a small fraction of its parameters?",
+    "author": "Research question behind HiLA"
+  }
+}

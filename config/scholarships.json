@@ -1,0 +1,86 @@
+{
+  "enabled": true,
+  "items": [
+    {
+      "title": "National Scholarship",
+      "organization": "国家奖学金",
+      "year": "2026"
+    },
+    {
+      "title": "Star of SZU",
+      "organization": "荔园之星",
+      "year": "2026"
+    },
+    {
+      "title": "Star of Learning (Third Prize)",
+      "organization": "学习之星（三等奖）",
+      "year": "2026"
+    },
+    {
+      "title": "Double Innovations (Group) (First Prize)",
+      "organization": "双创之星（团体）（一等奖）",
+      "year": "2026"
+    },
+    {
+      "title": "Double Innovations (Group) (First Prize)",
+      "organization": "双创之星（团体）（一等奖）",
+      "year": "2026"
+    },
+    {
+      "title": "Double Innovations (Group) (Third Prize)",
+      "organization": "双创之星（团体）（三等奖）",
+      "year": "2026"
+    },
+    {
+      "title": "Double Innovations (Group) (Third Prize)",
+      "organization": "双创之星（团体）（三等奖）",
+      "year": "2026"
+    },
+    {
+      "title": "Double Innovations (Group) (Third Prize)",
+      "organization": "双创之星（团体）（三等奖）",
+      "year": "2026"
+    },
+    {
+      "title": "Star of Public Welfare (Third Prize)",
+      "organization": "公益之星（三等奖）",
+      "year": "2026"
+    },
+    {
+      "title": "Star of SZU",
+      "organization": "荔园之星",
+      "year": "2025",
+      "image": "assets/images/scholarships/star-of-szu.webp"
+    },
+    {
+      "title": "Double Innovations (Group) (First Prize)",
+      "organization": "双创之星（团体）（一等奖）",
+      "year": "2025",
+      "image": "assets/images/scholarships/double-innovations-group-first.webp"
+    },
+    {
+      "title": "Excellent Student Leader (Second Prize)",
+      "organization": "优秀学生干部（二等奖）",
+      "year": "2025",
+      "image": "assets/images/scholarships/excellent-student-leader.webp"
+    },
+    {
+      "title": "Double Innovations (Second Prize)",
+      "organization": "双创之星（二等奖）",
+      "year": "2025",
+      "image": "assets/images/scholarships/double-innovations.webp"
+    },
+    {
+      "title": "Double Innovations (Group) (Second Prize)",
+      "organization": "双创之星（团体）（二等奖）",
+      "year": "2025",
+      "image": "assets/images/scholarships/double-innovations-group-second.webp"
+    },
+    {
+      "title": "Star of Public Welfare (Third Prize)",
+      "organization": "公益之星（三等奖）",
+      "year": "2025",
+      "image": "assets/images/scholarships/public-welfare.webp"
+    }
+  ]
+}

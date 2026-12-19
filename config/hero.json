@@ -1,0 +1,44 @@
+{
+  "name": "Keran Qiao",
+  "title": "Undergraduate Researcher",
+  "profileImage": "assets/keran-qiao.webp",
+  "brandLogo": "assets/keran-qiao.svg",
+  "descriptions": [
+    {
+      "icon": "school",
+      "text": "Shenzhen University"
+    },
+    {
+      "icon": "openai",
+      "text": "Efficient LLM Adaptation"
+    },
+    {
+      "icon": "sparkles",
+      "text": "Spatial Intelligence"
+    }
+  ],
+  "primaryLinks": [
+    {
+      "label": "View CV",
+      "url": "/assets/CV.pdf",
+      "preview": "pdf"
+    },
+    {
+      "label": "Download CV",
+      "url": "/assets/CV.pdf",
+      "download": true
+    }
+  ],
+  "socialLinks": [
+    {
+      "label": "Email",
+      "icon": "email",
+      "url": "mailto:2023280511@email.szu.edu.cn"
+    },
+    {
+      "label": "GitHub",
+      "icon": "github",
+      "url": "https://github.com/Hunter0809"
+    }
+  ]
+}

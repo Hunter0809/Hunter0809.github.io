@@ -1,23 +1,7 @@
-# Keran Qiao — Academic Homepage
+# Keran Qiao · Academic homepage
 
-A Jekyll academic homepage organized in the style of the [academic-homepage](https://github.com/luost26/academic-homepage) template.
+React and Vite site based on [Anleeno/anleeno-academic](https://github.com/Anleeno/anleeno-academic/tree/08f9c6b687abd5936376d29245790f0826d2498c). See LICENSE for the MIT software notice. Personal documents, photos, certificates and project images are separate from the template license.
 
-## Content structure
+Use Node.js 24 and npm. Run `npm ci`, then `npm run dev` for development. `npm run build` validates the content and generates the static site in `dist/`. The main branch deploys through GitHub Actions to GitHub Pages.
 
-- `_data/`: profile, navigation, and awards data.
-- `_layouts/` and `_includes/`: reusable page shell, navigation, profile sidebar, and research/project cards.
-- `_research/`: research and patent entries.
-- `_projects/`: independently created product and competition projects.
-- `assets/`: the public portrait and site styling.
-
-The repository name remains `Hunter0809.github.io`, so the published address remains `https://hunter0809.github.io/`.
-
-## Local preview
-
-Install Ruby and Bundler, run `bundle install`, then run:
-
-```text
-bundle exec jekyll serve
-```
-
-The GitHub Pages workflow builds the Jekyll site and deploys the generated `_site/` directory. The original résumé PDF is not included because it contains private contact information.
+Edit [config](config/README.md) to maintain the site. Document downloads live in public/assets and images in src/assets. The original JPEG and PNG files in assets are retained outside the production bundle.

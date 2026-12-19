@@ -1,6 +1,27 @@
----
-layout: default
-title: Homepage
-navbar_title: Home
----
-<div class="row"><div class="col-lg-3 col-md-4">{% include widgets/profile_card_mini.html %}</div><div class="col-lg-9 col-md-8">{% include widgets/profile_card_bio_only.html %}{% include widgets/experience_card.html %}{% assign research = site.research | sort: "date" | reverse | where: "selected", true %}{% include widgets/publication_card.html entries=research title='<i class="fas fa-star"></i> Selected Research' url='/research/' all_label='All research' limit=3 %}{% assign projects = site.projects | sort: "date" | reverse %}{% include widgets/publication_card.html entries=projects title='<i class="fas fa-laptop-code"></i> Independent Projects' url='/projects/' all_label='All projects' limit=2 %}</div></div>
+<!doctype html>
+<html lang="%SITE_LANGUAGE%">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      // Set the page palette before the stylesheet and React render the first frame.
+      {
+        let mode = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        try {
+          const saved = localStorage.getItem("keran-color-mode");
+          if (saved === "dark" || saved === "light") mode = saved;
+        } catch { /* Storage can be disabled in private browsing. */ }
+        document.documentElement.dataset.theme = mode;
+        document.documentElement.style.colorScheme = mode;
+      }
+    </script>
+    <link rel="icon" type="image/webp" href="/src/assets/keran-qiao.webp" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="%SITE_DESCRIPTION%" />
+    <title>%SITE_TITLE%</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

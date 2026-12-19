@@ -1,0 +1,28 @@
+{
+  "hila": {
+    "template": "narrative",
+    "name": "HiLA",
+    "category": "2026 · Parameter-efficient fine-tuning",
+    "takeaway": "Each adapter can learn from changes in earlier layers.",
+    "intro": "A standard LoRA adapter sees the current layer’s input. HiLA lets it retrieve information from earlier layers, where signals useful for the final prediction are already present.",
+    "headline": "Historical-Layer Attention",
+    "method": "We evaluated HiLA on mathematical reasoning, commonsense reasoning and dialogue generation across four backbones. On Llama-3.2-3B, HiLA surpassed full fine-tuning on mathematical reasoning with 1.03% of the parameters trainable.",
+    "figure": "assets/images/research/hila-architecture.webp",
+    "figureCaption": "HiLA architecture · Historical-Layer Attention for Low-Rank Adaptation",
+    "blendFigureBackground": false,
+    "steps": [
+      {
+        "title": "Compare",
+        "text": "Compute the differences between the current hidden state and earlier states."
+      },
+      {
+        "title": "Retrieve",
+        "text": "Use the LoRA bottleneck as a query over keys and values derived from those differences."
+      },
+      {
+        "title": "Update",
+        "text": "Incorporate the retrieved signal into the bottleneck before the low-rank projection."
+      }
+    ]
+  }
+}

@@ -1,0 +1,36 @@
+[
+  {
+    "title": "DouYun · 豆韵",
+    "image": "assets/images/projects/douyun-homepage.webp",
+    "meta": "Creative AI",
+    "text": "A controllable artificial-intelligence workflow that turns traditional Chinese cultural themes and images into feasible fuse-bead patterns.",
+    "details": [
+      "Independent creator and full-stack developer · National First Prize, China Robot and Artificial Intelligence Competition",
+      "DouYun is an artificial-intelligence-assisted creative system that converts traditional Chinese cultural themes and user-supplied images into feasible fuse-bead designs. I independently designed and implemented the complete application so that a user can begin with a cultural theme, a local image, or a community work and move from creative intent to a manufacturable pattern rather than stopping at a generated illustration.",
+      "The workflow is organized as a controllable four-step pipeline: cultural-theme selection or image upload; subject identification with editable subject regions and colour composition; traditional-culture re-creation with user-editable generation prompts; and pattern production with an exportable grid, palette, material list, cultural explanation, and making plan. I implemented pixel sampling, palette mapping, grid rendering, product-form templates, and image-to-pattern conversion logic required to make generated content usable in an actual handcraft process.",
+      "I built the system with Next.js App Router, TypeScript, server-side artificial-intelligence routes, browser-side image processing, and reusable data modules for cultural themes, product templates, aspect ratios, and colour mappings. Lightweight user settings and artificial-intelligence configuration are stored locally, while IndexedDB preserves project history and a community interface supports publication, browsing, search, and importing works for further editing.",
+      "DouYun received the National First Prize, China Robot and Artificial Intelligence Competition.",
+      "中国机器人及人工智能大赛"
+    ],
+    "action": "app",
+    "link": "https://douyun-huazhang-3g29.vercel.app/",
+    "repo": "https://github.com/Hunter0809/DouYun"
+  },
+  {
+    "title": "Qixue Learn · 启学智伴",
+    "image": "assets/images/projects/qixue-learn-homepage.webp",
+    "meta": "AI Education",
+    "text": "A multi-agent personalized-learning system that connects learner profiling, mistakes, planning, resources, and evaluation into a continuous loop.",
+    "details": [
+      "Independent creator and full-stack developer · National final round, China Software Cup · Award results pending",
+      "Qixue Learn is a multi-agent personalized learning system for everyday student learning. I independently designed it around an “observe, diagnose, plan, execute, feedback, and optimize” loop: learning goals, task completion, weak knowledge points, mistakes, assessment outcomes, and resource-use behaviour are accumulated into a dynamic learner profile that informs the next recommendation, plan, and report.",
+      "The product connects intelligent question answering, photo-based problem search, homework and composition feedback, speaking practice, translation, document scanning, mistake analysis, staged quizzes, review plans, learning resources, and parent-facing reports. Its central workflows turn a submitted question or mistake into structured analysis, targeted explanation and practice; transform current goals, time availability, and mastery estimates into executable staged tasks; and feed outcomes back into the learner profile rather than treating each interaction as isolated.",
+      "I implemented the full-stack architecture with Next.js App Router, React, TypeScript, and server-side application programming interfaces. A multi-agent orchestration layer separates profile analysis, task understanding, resource generation, planning, and effectiveness evaluation; schema validation constrains generated structured data before it reaches the learning workflow. The system combines client state and data fetching with persistent learning records, supports local and PostgreSQL-compatible storage, and uses optical character recognition, mathematical formula rendering, data visualization, and automated route, interface, and interaction tests.",
+      "Qixue Learn has advanced to the national final round of the China Software Cup; award results are pending.",
+      "中国软件杯"
+    ],
+    "action": "app",
+    "link": "https://qixue-learn.vercel.app/",
+    "repo": "https://github.com/Hunter0809/qixue-learn"
+  }
+]

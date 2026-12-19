@@ -1,0 +1,107 @@
+[
+  {
+    "date": "2026.12.17",
+    "segments": [
+      {
+        "text": "Our paper "
+      },
+      {
+        "text": "HiLA",
+        "href": "https://openreview.net/forum?id=7KnDxmvLka"
+      },
+      {
+        "text": " was accepted at ICLR 2027."
+      }
+    ]
+  },
+  {
+    "date": "2026.11.09",
+    "segments": [
+      {
+        "text": "I received the "
+      },
+      {
+        "text": "Star of SZU",
+        "strong": true
+      },
+      {
+        "text": " scholarship for the 2025–2026 academic year."
+      }
+    ]
+  },
+  {
+    "date": "2026.09.29",
+    "segments": [
+      {
+        "text": "I received the "
+      },
+      {
+        "text": "National Scholarship",
+        "strong": true
+      },
+      {
+        "text": " for the 2025–2026 academic year."
+      }
+    ]
+  },
+  {
+    "date": "2026.07.19",
+    "segments": [
+      {
+        "text": "I won "
+      },
+      {
+        "text": "national first prizes in two tracks",
+        "strong": true
+      },
+      {
+        "text": " of the China Robot and Artificial Intelligence Competition."
+      }
+    ]
+  },
+  {
+    "date": "2026.06.05",
+    "segments": [
+      {
+        "text": "Our team won "
+      },
+      {
+        "text": "Global First Prize",
+        "strong": true
+      },
+      {
+        "text": " in the Ascend AI track of the 10th Huawei ICT Competition."
+      }
+    ]
+  },
+  {
+    "date": "2025.12.15",
+    "segments": [
+      {
+        "text": "I received the "
+      },
+      {
+        "text": "Star of SZU",
+        "strong": true
+      },
+      {
+        "text": " scholarship for the 2024–2025 academic year."
+      }
+    ]
+  },
+  {
+    "date": "2025.08.22",
+    "segments": [
+      {
+        "text": "I won "
+      },
+      {
+        "text": "National First Prize",
+        "strong": true
+      },
+      {
+        "text": " in the National College Student Internet of Things Design Competition."
+      }
+    ]
+  }
+]

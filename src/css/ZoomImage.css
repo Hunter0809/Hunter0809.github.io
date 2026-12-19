@@ -1,0 +1,19 @@
+.zoom-image { display: block; padding: 0; overflow: hidden; cursor: zoom-in; box-sizing: border-box; }
+.zoom-image > img { width: 100%; height: 100%; display: block; object-fit: contain; }
+.zoom-image.profile-pic { width: min(80%, 216px); margin: 0 auto 1rem; border-radius: 16px; }
+.zoom-image.profile-pic > img { height: auto; max-height: 32vh; background: var(--page-bg); }
+
+.project-media-frame > .zoom-image.project-media { display: flex; align-items: center; justify-content: center; background: transparent; border: none; max-height: 100%; }
+.zoom-image.project-media > img { width: auto; height: auto; max-width: 100%; max-height: 170px; border-radius: inherit; }
+.image-dialog { position: fixed; inset: 0; padding: 0; margin: auto; max-width: none; max-height: none; width: 100%; height: 100%; background: transparent; border: none; }
+.image-dialog[open] { display: grid; place-items: center; }
+.image-dialog::backdrop { background: rgb(9 11 24 / 86%); backdrop-filter: blur(6px); }
+.image-dialog img { max-width: 95vw; max-height: calc(100dvh - 7rem); border-radius: 6px; }
+.image-dialog button { position: absolute; top: 12px; right: 16px; display: grid; place-items: center; color: white; background: rgb(255 255 255 / 12%); width: 42px; height: 42px; border-radius: 50%; padding: 0; }
+@media (max-width: 1100px) {
+  .zoom-image.profile-pic { margin-top: 2.5rem; width: min(55vw, 210px); }
+}
+@media (min-width: 1101px) and (max-height: 710px) {
+  .zoom-image.profile-pic > img { max-height: 23vh; }
+  .left-hero { max-height: calc(100dvh - 76px); overflow-y: auto; padding-block: 0; align-items: flex-start; top: 68px; transform: none; }
+}

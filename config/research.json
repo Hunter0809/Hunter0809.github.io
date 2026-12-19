@@ -1,0 +1,36 @@
+[
+  {
+    "title": "Inference Operator Optimization and Causal-Guided Multimodal Model Compression",
+    "image": "assets/images/research/causal-compression-patent.webp",
+    "meta": "Model Compression",
+    "text": "Practical inference optimization for attention, convolution, and batch-normalization operators, together with causal-guided compression.",
+    "details": [
+      "Model efficiency and deployment research · Sep. 2025–Present",
+      "I began studying the Open Neural Network Exchange Runtime inference framework through the National College Student Computer System Capability Competition. My work includes investigating the execution and optimization of attention, convolution, and batch-normalization operators to understand practical inference bottlenecks and optimization opportunities.",
+      "In parallel, I developed an adaptive multimodal model compression approach guided by causal discovery. The approach uses causal relationships to inform pruning, quantization, and knowledge-distillation decisions so that compression can preserve relationships important to model behaviour.",
+      "Invention patent. A Causal Reasoning-Based Method and System for Multimodal Model Compression and Distillation. First student author; authorized in February 2026; Patent No. CN202511804208.3."
+    ]
+  },
+  {
+    "title": "Intelligent Ring Interaction and Authentication System for Extended Reality Devices",
+    "image": "assets/images/research/intelligent-ring.webp",
+    "meta": "XR",
+    "text": "Device-side algorithms that jointly support gesture interaction and identity authentication on constrained extended-reality hardware.",
+    "details": [
+      "Provincial Innovation and Entrepreneurship Training Program for Undergraduates · May 2025–Jun. 2026 · Excellent",
+      "I develop device-side intelligent algorithms for an intelligent ring system that jointly supports gesture interaction and user authentication for extended reality devices. The objective is to preserve recognition quality while enabling lightweight deployment on constrained hardware.",
+      "My work includes an adaptive convolutional neural network, a parameter-separation architecture combining shared experts with task-specific towers, and a Siamese network with a contrastive-learning mechanism. These components connect gesture recognition and identity verification while supporting efficient execution on the device."
+    ]
+  },
+  {
+    "title": "Traffic Accident Scene Reconstruction with Three-Dimensional Gaussian Splatting",
+    "image": "assets/images/research/gaussian-reconstruction.webp",
+    "meta": "Spatial Intelligence",
+    "text": "Three-dimensional reconstruction for aerial traffic-policing investigation, with specular-aware optimization for vehicle glass and painted panels.",
+    "details": [
+      "Ubiquitous Sensing and Spatial Intelligence · Academician Li Qingquan’s Group · May 2024–Present",
+      "As one of fifteen participants selected for the Academician-Led Science and Technology Innovation Training Camp, I joined the research group working on an aerial traffic-policing system for accident investigation. I research and implement three-dimensional reconstruction algorithms for traffic accident scenes using Three-Dimensional Gaussian Splatting.",
+      "Highly reflective vehicle surfaces introduce optical distortions and missing regions. I reviewed the relevant literature, participated in field-data collection, and implemented a specular-aware optimization method that combines physical reflection priors and semantic constraints to reduce reflective-region incompleteness and improve visual and geometric fidelity."
+    ]
+  }
+]
