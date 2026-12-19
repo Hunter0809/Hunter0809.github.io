@@ -88,6 +88,17 @@
     font-size: 1.4rem;
     color: var(--theme-text-color);
 }
+.contact-id {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+.contact-handle {
+    font-family: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 0.78rem;
+    font-style: normal;
+    font-weight: 600;
+}
 .small-text{
     color: #acacac;
     font-family: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;

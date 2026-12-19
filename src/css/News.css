@@ -23,8 +23,8 @@
 
 .news-list li {
     display: grid;
-    grid-template-columns: 7.1em minmax(0, 1fr); /* Date on the left, content on the right */
-
+    grid-template-columns: 7.1em 2.6em minmax(0, 1fr);
+    column-gap: 0.45em;
     padding: 2px 0;
     align-items: center;
     font-size: 0.8rem;
@@ -44,6 +44,11 @@
 
 .news-content {
     color: #333;
+}
+
+.news-separator {
+    white-space: nowrap;
+    line-height: 1.4;
 }
 
 .news-ref {

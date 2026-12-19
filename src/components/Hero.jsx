@@ -1,6 +1,7 @@
 import React, { lazy, Suspense, useState } from "react";
 import "../css/Hero.css";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
+import { FaWeixin } from "react-icons/fa6";
 import { FaGoogleScholar } from "react-icons/fa6";
 import { MdEmail } from "react-icons/md";
 import { RiInstagramFill } from "react-icons/ri";
@@ -35,6 +36,7 @@ const socialIcons = {
   github: FaGithub,
   scholar: FaGoogleScholar,
   linkedin: FaLinkedin,
+  wechat: FaWeixin,
   instagram: RiInstagramFill,
 };
 
@@ -61,7 +63,11 @@ export default function Hero() {
         </div>
         <div className="contact-small">{hero.socialLinks.map((item) => {
           const Icon = socialIcons[item.icon];
-          return <a key={item.label} aria-label={item.label} title={item.label} href={item.url} target="_blank" rel="noreferrer" className="icon-link">{Icon && <Icon />}</a>;
+          const label = item.handle ? `${item.label}: ${item.handle}` : item.label;
+          const content = <>{Icon && <Icon aria-hidden="true" />}{item.handle && <span className="contact-handle">{item.handle}</span>}</>;
+          return item.url
+            ? <a key={item.label} aria-label={label} title={label} href={item.url} target="_blank" rel="noreferrer" className="icon-link">{content}</a>
+            : <span key={item.label} aria-label={label} title={label} className="icon-link contact-id">{content}</span>;
         })}</div>
         <div className="small-text">Last updated: {import.meta.env.VITE_BUILD_DATE}</div>
       </div>

@@ -45,8 +45,14 @@
           "oneOf": [{ "required": ["url"] }, { "required": ["asset"] }]
         } },
         "socialLinks": { "type": "array", "items": {
-          "type": "object", "additionalProperties": false, "required": ["label", "icon", "url"],
-          "properties": { "label": { "$ref": "#/$defs/text" }, "icon": { "$ref": "#/$defs/text" }, "url": { "$ref": "#/$defs/link" } }
+          "type": "object", "additionalProperties": false, "required": ["label", "icon"],
+          "properties": {
+            "label": { "$ref": "#/$defs/text" },
+            "icon": { "$ref": "#/$defs/text" },
+            "url": { "$ref": "#/$defs/link" },
+            "handle": { "$ref": "#/$defs/text" }
+          },
+          "oneOf": [{ "required": ["url"] }, { "required": ["handle"] }]
         } }
       }
     },

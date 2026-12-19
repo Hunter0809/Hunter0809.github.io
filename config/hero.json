@@ -39,6 +39,11 @@
       "label": "GitHub",
       "icon": "github",
       "url": "https://github.com/Hunter0809"
+    },
+    {
+      "label": "WeChat",
+      "icon": "wechat",
+      "handle": "qkr0809"
     }
   ]
 }
