@@ -11,6 +11,7 @@ import RelatedPapers from "./RelatedPapers";
 
 import PdfPreview from "./PdfPreview";
 import { loadPdfDocument } from "../utils/loadPdfDocument";
+import { preloadPdfAsset } from "../utils/pdfBytesCache";
 
 function MetricBars({ rows, title, percent = false }) {
   return <div className="metric-bars"><h4>{title}</h4><p className="metric-scale">{percent ? "Accuracy · 0–100%" : "Correlation · 0–1"}</p>
@@ -49,6 +50,10 @@ export default function PublicationPreview({ paper, papers, onChange, onClose, o
   const returnFocus = useRef(null);
   const pointerOpened = useRef(false);
   const [relatedPdf, setRelatedPdf] = useState(null);
+  const warmPaperPdf = () => {
+    const url = relatedPdf?.pdfUrl || paper.pdfUrl;
+    if (url) void preloadPdfAsset(url);
+  };
   const story = resolvePublicationPreview(paper, stories[paper.id]);
   const layout = story.template;
   const index = papers.findIndex(item => item.id === paper.id);
@@ -105,7 +110,7 @@ export default function PublicationPreview({ paper, papers, onChange, onClose, o
         <div className="study-byline">
         <p className="study-authors"><Authors authors={paper.authors} /></p>
         <div className="study-resources">
-          <button ref={paperButton} type="button" onClick={() => setPdfOpen(true)} aria-haspopup="dialog"><FileText aria-hidden="true" />Paper</button>
+          <button ref={paperButton} type="button" onPointerEnter={warmPaperPdf} onFocus={warmPaperPdf} onClick={() => setPdfOpen(true)} aria-haspopup="dialog"><FileText aria-hidden="true" />Paper</button>
           {story.source !== paper.link && <a href={story.source} target="_blank" rel="noreferrer"><BookOpen aria-hidden="true" />Full text</a>}
           <button type="button" onClick={event => onCopy(paper, event, false)}><Quote aria-hidden="true" /><span aria-live="polite">{copied === paper.id ? "Copied" : "Cite"}</span></button>
         </div>

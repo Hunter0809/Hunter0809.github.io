@@ -8,8 +8,20 @@ import { TbBrandOpenai } from "react-icons/tb";
 import { Camera, GraduationCap, Sparkles } from "lucide-react";
 import ZoomImage from "./ZoomImage";
 import { hero } from "../siteConfig";
+import { loadPdfDocument } from "../utils/loadPdfDocument";
+import { preloadPdfAsset } from "../utils/pdfBytesCache";
 const loadResumePreview = () => import("./ResumePreview");
 const ResumePreview = lazy(loadResumePreview);
+
+function warmPdfModule() {
+  void loadResumePreview();
+  void loadPdfDocument().catch(() => {});
+}
+
+function warmPdfReader(url) {
+  warmPdfModule();
+  void preloadPdfAsset(url);
+}
 
 const descriptionIcons = {
   openai: TbBrandOpenai,
@@ -42,8 +54,9 @@ export default function Hero() {
         <div className="meta-link">
           {hero.primaryLinks.map((link) => <a className="meta-linkitem" href={link.url} download={link.download} target={link.download ? undefined : "_blank"} rel="noreferrer" key={link.label}
             aria-haspopup={link.preview === "pdf" ? "dialog" : undefined}
-            onPointerEnter={() => { if (link.preview === "pdf") void loadResumePreview(); }}
-            onFocus={() => { if (link.preview === "pdf") void loadResumePreview(); }}
+            onPointerEnter={() => { if (link.preview === "pdf") warmPdfReader(link.url); }}
+            onPointerDown={() => { if (link.preview === "pdf") warmPdfModule(); }}
+            onFocus={() => { if (link.preview === "pdf") warmPdfReader(link.url); }}
             onClick={event => { if (link.preview === "pdf" && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) { event.preventDefault(); setPreview(link); } }}>{link.label}</a>)}
         </div>
         <div className="contact-small">{hero.socialLinks.map((item) => {
@@ -52,6 +65,6 @@ export default function Hero() {
         })}</div>
         <div className="small-text">Last updated: {import.meta.env.VITE_BUILD_DATE}</div>
       </div>
-    </div>{preview && <Suspense fallback={null}><ResumePreview url={preview.url} name={hero.name} onClose={() => setPreview(null)} /></Suspense>}</div>
+    </div>{preview && <Suspense fallback={null}><ResumePreview url={preview.url} name={preview.label} onClose={() => setPreview(null)} /></Suspense>}</div>
   );
 }

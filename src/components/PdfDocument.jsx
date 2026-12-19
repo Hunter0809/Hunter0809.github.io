@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Document, Page, pdfjs } from "react-pdf";
-import { cachedPdfBytes, cachePdfBytes } from "../utils/pdfBytesCache";
+import { cachedPdfBytes, cachePdfBytes, pendingPdfPreload } from "../utils/pdfBytesCache";
 import workerUrl from "pdfjs-dist/build/pdf.worker.min.mjs?url";
 import "react-pdf/dist/Page/TextLayer.css";
 import "react-pdf/dist/Page/AnnotationLayer.css";
@@ -25,6 +25,11 @@ export default function PdfDocument({ url, source = url, pages, page, width, rat
     (async () => {
       const cached = await readPaperAsset(`pdf-full:${url}`);
       if (cached instanceof Uint8Array) return { data: cached };
+      const preload = pendingPdfPreload(url);
+      if (preload) {
+        const bytes = await preload;
+        if (bytes instanceof Uint8Array) return { data: bytes };
+      }
       if (!/^https:\/\/(?:export\.)?arxiv\.org\/pdf\//.test(file)) return file;
       return pdfRangeSource(file, pdfjs.PDFDataRangeTransport, {
       signal: controller.signal,

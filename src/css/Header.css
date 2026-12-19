@@ -39,41 +39,6 @@
     justify-content: center;
     align-items: center;
 }
-/* Name / logo */
-.header-name .name-main {
-    font-family: 'Sigmar One', serif;
-    /*font-family: 'Playfair Display', serif;*/
-
-    font-style: italic;
-    font-weight: 900;
-    font-size: 1.2rem;
-    color: var(--theme-text-color);
-    letter-spacing: 0.02em;
-    position: relative;
-}
-.fancy-i {
-    position: relative;
-    display: inline-block;
-    font-style: italic;
-}
-.fancy-i::after {
-    content: '✦';
-    position: absolute;
-    top: -0.5em;
-    left: -0.14em;
-    font-size: 0.8em;
-    color: var(--theme-text-color);
-    display: inline-block;
-    transform-origin: 50% 50%;
-    animation: spinY2 3s linear infinite;
-    z-index: 2;
-}
-@keyframes spinY2 {
-    0%   { transform: rotateY(0deg) scale(0.8); }
-    50%  { transform: rotateY(180deg) scale(1.2)}
-    100% { transform: rotateY(360deg) scale(0.8); }
-}
-
 /* Navigation */
 .header-nav {
     display: flex;
@@ -356,11 +321,12 @@
     background: transparent;
     padding: 0;
     cursor: pointer;
+    flex: 0 0 auto;
 }
 
 .brand-logo {
     display: block;
-    width: 144px;
+    width: 168px;
     height: 42px;
     object-fit: contain;
     flex: 0 0 auto;

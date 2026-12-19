@@ -5,10 +5,23 @@ import "../css/Publications.css";
 import ZoomImage from "./ZoomImage";
 import { publications } from "../siteConfig";
 import { fetchScholarCitations, resolveCitationCount } from "../utils/scholarCitations";
+import { loadPdfDocument } from "../utils/loadPdfDocument";
+import { preloadPdfAsset } from "../utils/pdfBytesCache";
 
 const loadPublicationPreview = () => import("./PublicationPreview");
 const PublicationPreview = lazy(loadPublicationPreview);
-const PdfPreview = lazy(() => import("./PdfPreview"));
+const loadPdfPreview = () => import("./PdfPreview");
+const PdfPreview = lazy(loadPdfPreview);
+
+function warmPdfModule() {
+  void loadPdfPreview();
+  void loadPdfDocument().catch(() => {});
+}
+
+function warmPdfReader(url) {
+  warmPdfModule();
+  void preloadPdfAsset(url);
+}
 
 function copyText(text) {
   if (navigator.clipboard?.writeText) return navigator.clipboard.writeText(text);
@@ -88,7 +101,11 @@ export default function Publications() {
               </div>
               <div className="publication-tags">{paper.tags.map((tag) => <span className="tag-item-show" key={tag}>{tag}</span>)}</div>
               <div className="publication-links">
-                {paper.pdfUrl && <button type="button" aria-haspopup="dialog" onClick={() => setReader(paper)}>
+                {paper.pdfUrl && <button type="button" aria-haspopup="dialog"
+                  onPointerEnter={() => warmPdfReader(paper.pdfUrl)}
+                  onPointerDown={warmPdfModule}
+                  onFocus={() => warmPdfReader(paper.pdfUrl)}
+                  onClick={() => setReader(paper)}>
                   <AiOutlineFileText aria-hidden="true" />Read PDF
                 </button>}
                 <a href={paper.link} target="_blank" rel="noreferrer"><AiOutlineFileText aria-hidden="true" />OpenReview</a>

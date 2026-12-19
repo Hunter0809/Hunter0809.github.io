@@ -1,5 +1,6 @@
 import { paperAssetTtl, writePaperAsset } from './paperAssetCache.js';
 const entries = new Map();
+const pendingPreloads = new Map();
 const budget = 24 * 1024 * 1024;
 let size = 0;
 
@@ -20,4 +21,27 @@ export function cachePdfBytes(url, bytes) {
   }
   entries.set(url, bytes.slice());
   size += bytes.byteLength;
+}
+
+export function pendingPdfPreload(url) {
+  return pendingPreloads.get(url) || null;
+}
+
+export function preloadPdfAsset(url) {
+  if (!url || typeof window === 'undefined') return Promise.resolve(null);
+  if (entries.has(url)) return Promise.resolve(entries.get(url));
+  if (pendingPreloads.has(url)) return pendingPreloads.get(url);
+  let assetUrl;
+  try { assetUrl = new URL(url, window.location.href); }
+  catch { return Promise.resolve(null); }
+  if (assetUrl.origin !== window.location.origin) return Promise.resolve(null);
+  const preload = (async () => {
+    const response = await fetch(assetUrl.href, { credentials: 'same-origin' });
+    if (!response.ok) throw new Error(`PDF request failed with status ${response.status}`);
+    const bytes = new Uint8Array(await response.arrayBuffer());
+    cachePdfBytes(url, bytes);
+    return bytes;
+  })().catch(() => null).finally(() => pendingPreloads.delete(url));
+  pendingPreloads.set(url, preload);
+  return preload;
 }

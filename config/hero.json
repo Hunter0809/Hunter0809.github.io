@@ -19,14 +19,14 @@
   ],
   "primaryLinks": [
     {
-      "label": "View CV",
+      "label": "English CV",
       "url": "/assets/CV.pdf",
       "preview": "pdf"
     },
     {
-      "label": "Download CV",
-      "url": "/assets/CV.pdf",
-      "download": true
+      "label": "Chinese CV",
+      "url": "/assets/Chinese-CV.pdf",
+      "preview": "pdf"
     }
   ],
   "socialLinks": [
