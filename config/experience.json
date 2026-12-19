@@ -7,7 +7,7 @@
     "details": [
       {
         "label": "OCR VLM Fine-Tuning",
-        "text": "Developing parameter-efficient fine-tuning algorithms for OCR vision-language models on image and PDF inputs in Japanese and Vietnamese."
+        "text": "Develop parameter-efficient fine-tuning algorithms for OCR vision-language models that process image and PDF documents in Japanese and Vietnamese. The work focuses on adapting models across the two input formats and language settings while using PEFT methods to limit the additional trainable parameters required for specialization."
       }
     ]
   },
@@ -33,7 +33,7 @@
     "details": [
       {
         "label": "射频异质异构集成全国重点实验室",
-        "text": "Technical benchmarking, investigation-data analysis, and research reporting"
+        "text": "Conduct technical benchmarking, analyze investigation data, and prepare research reports for radio-frequency heterogeneous integration research. The work combines comparisons of technical approaches with structured data analysis and documentation, turning benchmarking and investigation findings into clear reports."
       }
     ]
   }
