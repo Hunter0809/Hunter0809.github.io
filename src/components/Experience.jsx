@@ -132,7 +132,7 @@ export default function Experience() {
           <article className="timeline-item" key={experience.organization} style={{ "--experience-accent": experience.accentColor }}>
             <div className="timeline-year">{experience.period.slice(0, 4)}</div>
             <div className="timeline-content">
-              <div className={`org-logo-container${experience.logoScale === "wide" ? " org-logo-container-wide" : ""}`}>
+              <div className="org-logo-container">
                 <img className="org-logo" src={experience.logo} alt={`${experience.organization} logo`} />
               </div>
               <div className="exp-container">
