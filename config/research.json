@@ -1,14 +1,14 @@
 [
   {
-    "title": "Inference Operator Optimization and Causal-Guided Multimodal Model Compression",
+    "title": "A Method and System for Multimodal Model Compression and Distillation Based on Causal Reasoning",
     "image": "assets/images/research/causal-compression-patent.webp",
-    "meta": "Model Compression",
-    "text": "Practical inference optimization for attention, convolution, and batch-normalization operators, together with causal-guided compression.",
+    "meta": "Invention Patent",
+    "text": "The method uses causal dependencies between multimodal features to guide compression and preserve key relationships across modalities during distillation.",
     "details": [
-      "Model efficiency and deployment research · Sep. 2025–Present",
-      "I began studying the Open Neural Network Exchange Runtime inference framework through the National College Student Computer System Capability Competition. My work includes investigating the execution and optimization of attention, convolution, and batch-normalization operators to understand practical inference bottlenecks and optimization opportunities.",
-      "In parallel, I developed an adaptive multimodal model compression approach guided by causal discovery. The approach uses causal relationships to inform pruning, quantization, and knowledge-distillation decisions so that compression can preserve relationships important to model behaviour.",
-      "Invention patent. A Causal Reasoning-Based Method and System for Multimodal Model Compression and Distillation. First student author; authorized in February 2026; Patent No. CN202511804208.3."
+      "一种基于因果推理的多模态模型压缩与蒸馏方法及系统",
+      "The system combines information-theoretic measures, Granger causality analysis, and intervention tests to identify causal dependencies among multimodal features. These dependencies guide pruning, mixed-precision quantization, and low-rank decomposition to preserve critical causal paths.",
+      "Cross-modal distillation combines losses for causal consistency, attention transfer, feature alignment, and cross-modal correlation. A dynamic optimizer adapts inference to the available hardware and the requirements of the current task.",
+      "Granted to Shenzhen University on 24 February 2026 · Second inventor: Keran Qiao · Patent No. ZL 2025 1 1804208.3 · Grant publication No. CN 121257622 B"
     ]
   },
   {

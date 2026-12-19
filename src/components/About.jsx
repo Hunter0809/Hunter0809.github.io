@@ -21,9 +21,12 @@ export default function About() {
     <section className="about" id="about">
       <div className="intro-text">
         {about.paragraphs.map((paragraph, paragraphIndex) => <React.Fragment key={paragraphIndex}>
-          {paragraph.map((segment, segmentIndex) => segment.strong
-            ? <strong key={segmentIndex}>{segment.text}</strong>
-            : <React.Fragment key={segmentIndex}>{segment.text}</React.Fragment>)}
+          {paragraph.map(({ text, strong, href }, index) => {
+            const content = strong ? <strong>{text}</strong> : text;
+            return href
+              ? <a key={index} href={href} target="_blank" rel="noopener noreferrer">{content}</a>
+              : <React.Fragment key={index}>{content}</React.Fragment>;
+          })}
           {paragraphIndex < about.paragraphs.length - 1 && <><br /><br /></>}
         </React.Fragment>)}
         <InfoCallout icon={Quote} footer={about.quote.author} variant="quote">
