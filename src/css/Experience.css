@@ -36,7 +36,7 @@
     height: 7px;
     border: 2px solid #fff;
     border-radius: 50%;
-    background: var(--theme-color-soft);
+    background: var(--experience-accent, var(--theme-color-soft));
     box-shadow: 0 0 0 1px var(--theme-color-pale);
     transform: translate(-50%, -50%);
     z-index: 2;
@@ -58,8 +58,8 @@
 }
 
 .timeline-item.is-passed::before {
-    background: var(--theme-color);
-    box-shadow: 0 0 0 1px var(--theme-color-soft);
+    background: var(--experience-accent, var(--theme-color));
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--experience-accent, var(--theme-color-soft)) 65%, var(--theme-color-soft));
 }
 
 .timeline-item.is-current::before {
@@ -85,7 +85,7 @@
     display: grid;
     place-items: center;
     box-sizing: border-box;
-    color: var(--theme-text-color);
+    color: color-mix(in srgb, var(--experience-accent, var(--theme-text-color)) 84%, var(--theme-text-color));
     font-family: "Inter", "Helvetica Neue", sans-serif;
     font-size: 0.67rem;
     font-style: normal;
@@ -94,9 +94,9 @@
     text-align: center;
     letter-spacing: 0.01em;
     font-variant-numeric: tabular-nums;
-    border: 1px solid var(--theme-color-pale);
+    border: 1px solid color-mix(in srgb, var(--experience-accent, var(--theme-color-pale)) 30%, var(--theme-color-pale));
     border-radius: 999px;
-    background: var(--theme-color-surface-soft);
+    background: color-mix(in srgb, var(--experience-accent, var(--theme-color-surface-soft)) 8%, var(--theme-color-surface-soft));
     transform: translateY(-50%);
     z-index: 2;
 }
@@ -110,11 +110,12 @@
     box-sizing: border-box;
     margin-left: 0;
     padding: 1rem;
-    border: 1px solid #e9eaf1;
+    border: 1px solid color-mix(in srgb, var(--experience-accent, #e9eaf1) 24%, #e9eaf1);
+    border-left: 3px solid var(--experience-accent, var(--theme-color));
     border-radius: 10px;
     background:
-        radial-gradient(circle at 2.15rem 2rem, var(--experience-glow, color-mix(in srgb, var(--theme-color) 10%, transparent)) 0, transparent 7rem),
-        #fff;
+        radial-gradient(circle at 2.15rem 2rem, var(--experience-glow, color-mix(in srgb, var(--experience-accent, var(--theme-color)) 10%, transparent)) 0, transparent 7rem),
+        color-mix(in srgb, var(--experience-accent, var(--theme-color)) 5%, #fff);
     box-shadow: 0 4px 16px rgba(36, 36, 36, 0.035);
     font-size: 0.8rem;
 }
@@ -126,7 +127,7 @@
     top: 2rem;
     width: 1.25rem;
     height: 1px;
-    background: var(--theme-color-pale);
+    background: color-mix(in srgb, var(--experience-accent, var(--theme-color-pale)) 45%, var(--theme-color-pale));
 }
 
 /* Standard card lift, shared by desktop and mobile. */
@@ -257,8 +258,8 @@
 }
 
 :root[data-theme="dark"] .timeline-content {
-    background-color: var(--theme-surface-soft);
-    border-color: var(--theme-surface-strong);
+    background-color: color-mix(in srgb, var(--experience-accent, var(--theme-surface-soft)) 11%, var(--theme-surface-soft));
+    border-color: color-mix(in srgb, var(--experience-accent, var(--theme-surface-strong)) 40%, var(--theme-surface-strong));
 }
 :root[data-theme="dark"] .timeline-item::before { border-color: var(--page-bg); }
 :root[data-theme="dark"] :is(.exp-organization-name, .exp-details, .exp-project-name) { color: var(--page-text); }
@@ -278,8 +279,8 @@
         flex-direction: column;
         align-items: center;
         background:
-            radial-gradient(ellipse 12rem 6.25rem at 50% 1.9rem, var(--experience-mobile-glow, color-mix(in srgb, var(--theme-color) 18%, transparent)) 0, transparent 84%),
-            #fff;
+            radial-gradient(ellipse 12rem 6.25rem at 50% 1.9rem, var(--experience-mobile-glow, color-mix(in srgb, var(--experience-accent, var(--theme-color)) 18%, transparent)) 0, transparent 84%),
+            color-mix(in srgb, var(--experience-accent, var(--theme-color)) 5%, #fff);
     }
     .timeline-header { flex-direction: column; align-items: center; gap: 0.35rem; }
     .exp-organization { text-align: center; }

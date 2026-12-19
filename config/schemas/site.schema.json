@@ -81,9 +81,9 @@
       }
     } },
     "experience": { "type": "array", "items": {
-      "type": "object", "additionalProperties": false, "required": ["organization", "logo", "period", "role", "details"],
+      "type": "object", "additionalProperties": false, "required": ["organization", "logo", "accentColor", "period", "role", "details"],
       "properties": {
-        "organization": { "$ref": "#/$defs/text" }, "logo": { "$ref": "#/$defs/asset" }, "logoScale": { "enum": ["standard", "wide"] }, "period": { "$ref": "#/$defs/text" }, "location": { "$ref": "#/$defs/text" }, "role": { "$ref": "#/$defs/text" },
+        "organization": { "$ref": "#/$defs/text" }, "logo": { "$ref": "#/$defs/asset" }, "logoScale": { "enum": ["standard", "wide"] }, "accentColor": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" }, "period": { "$ref": "#/$defs/text" }, "location": { "$ref": "#/$defs/text" }, "role": { "$ref": "#/$defs/text" },
         "details": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["label", "text"], "properties": { "label": { "$ref": "#/$defs/text" }, "text": { "$ref": "#/$defs/text" } } } }
       }
     } },

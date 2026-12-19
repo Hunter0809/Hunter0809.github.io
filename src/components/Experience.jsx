@@ -129,7 +129,7 @@ export default function Experience() {
       <div className="card-title">Experience</div>
       <div className="timeline-container" ref={timelineRef}>
         {experiences.map((experience) => (
-          <article className="timeline-item" key={experience.organization}>
+          <article className="timeline-item" key={experience.organization} style={{ "--experience-accent": experience.accentColor }}>
             <div className="timeline-year">{experience.period.slice(0, 4)}</div>
             <div className="timeline-content">
               <div className={`org-logo-container${experience.logoScale === "wide" ? " org-logo-container-wide" : ""}`}>

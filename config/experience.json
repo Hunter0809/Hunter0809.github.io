@@ -3,6 +3,7 @@
     "organization": "Diligram",
     "role": "Agent Algorithm Intern, Product R&D Department",
     "logo": "assets/diligram.webp",
+    "accentColor": "#4F75E8",
     "period": "2026.11 – Present",
     "details": [
       {
@@ -15,6 +16,7 @@
     "organization": "Guangdong Provincial Engineering Research Center of Multimedia Information Service",
     "role": "Research Assistant",
     "logo": "assets/ml.svg",
+    "accentColor": "#2B9B73",
     "period": "2024.09 – 2026.11",
     "location": "Shenzhen, China",
     "details": [
@@ -29,6 +31,7 @@
     "role": "Research Assistant",
     "logo": "assets/rfhi-lab-white.webp",
     "logoScale": "wide",
+    "accentColor": "#1798AD",
     "period": "2024.09 – 2026.01",
     "location": "Shenzhen, China",
     "details": [
