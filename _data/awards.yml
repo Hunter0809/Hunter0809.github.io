@@ -78,6 +78,42 @@ provincial:
     certificate: "/assets/images/awards/ican-provincial.webp"
     detail: "Core team member; contributed to edge artificial intelligence algorithm development."
 scholarships:
+  - name: "国家奖学金"
+    rank: 1
+    date: "2026-01-01"
+    display_date: "2026"
+  - name: "荔园之星"
+    rank: 2
+    date: "2026-01-01"
+    display_date: "2026"
+  - name: "学习之星三等奖"
+    rank: 3
+    date: "2026-01-01"
+    display_date: "2026"
+  - name: "双创之星一等奖"
+    rank: 4
+    date: "2026-01-01"
+    display_date: "2026"
+  - name: "双创之星一等奖"
+    rank: 5
+    date: "2026-01-01"
+    display_date: "2026"
+  - name: "双创之星三等奖"
+    rank: 6
+    date: "2026-01-01"
+    display_date: "2026"
+  - name: "双创之星三等奖"
+    rank: 7
+    date: "2026-01-01"
+    display_date: "2026"
+  - name: "双创之星三等奖"
+    rank: 8
+    date: "2026-01-01"
+    display_date: "2026"
+  - name: "公益之星三等奖"
+    rank: 9
+    date: "2026-01-01"
+    display_date: "2026"
   - name: "Star of SZU (Top 1%)"
     rank: 1
     date: "2025-01-01"
